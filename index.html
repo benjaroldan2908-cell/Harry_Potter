@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ruleta Hogwarts Perfecta</title>
+
+<style>
+    body {
+        font-family: "Georgia", serif;
+        text-align: center;
+        background: #0c0c0c;
+        color: white;
+        padding-top: 40px;
+    }
+
+    #wheel {
+        width: 350px;
+        height: 350px;
+        border-radius: 50%;
+        margin: 30px auto;
+        border: 8px solid gold;
+        box-shadow: 0 0 25px black;
+        transition: transform 4.5s cubic-bezier(.17,.67,.22,1.31);
+        
+        /* 🎨 LA RUEDA PERFECTA */
+        background: conic-gradient(
+            #740001 0deg 90deg,     /* Gryffindor */
+            #1a472a 90deg 180deg,   /* Slytherin */
+            #0e1a40 180deg 270deg,  /* Ravenclaw */
+            #eee117 270deg 360deg   /* Hufflepuff */
+        );
+        position: relative;
+    }
+
+    .label {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform-origin: 0 0;
+        font-size: 20px;
+        font-weight: bold;
+        color: white;
+        text-shadow: 0 0 6px black;
+    }
+
+    /* Posiciones de textos */
+    #g { transform: rotate(45deg) translate(100px) rotate(-45deg); }
+    #s { transform: rotate(135deg) translate(100px) rotate(-135deg); }
+    #r { transform: rotate(225deg) translate(100px) rotate(-225deg); }
+    #h { transform: rotate(315deg) translate(100px) rotate(-315deg); color:black; }
+
+    #pointer {
+        width: 0; height: 0;
+        border-left: 20px solid transparent;
+        border-right: 20px solid transparent;
+        border-bottom: 35px solid red;
+        margin: 10px auto;
+        filter: drop-shadow(0 0 8px black);
+    }
+
+    button {
+        padding: 12px 25px;
+        font-size: 20px;
+        border: none;
+        border-radius: 10px;
+        background: gold;
+        cursor: pointer;
+        margin-top: 20px;
+        font-weight: bold;
+        box-shadow: 0 0 10px black;
+    }
+
+    #result {
+        margin-top: 25px;
+        font-size: 28px;
+        font-weight: bold;
+        text-shadow: 0 0 10px black;
+    }
+</style>
+</head>
+
+<body>
+
+<h1>Ruleta de Casas de Hogwarts</h1>
+<div id="pointer"></div>
+
+<div id="wheel">
+    <div class="label" id="g">Gryffindor</div>
+    <div class="label" id="s">Slytherin</div>
+    <div class="label" id="r">Ravenclaw</div>
+    <div class="label" id="h">Hufflepuff</div>
+</div>
+
+<button onclick="spin()">Girar</button>
+<h2 id="result"></h2>
+
+<script>
+const houses = ["Gryffindor", "Slytherin", "Ravenclaw", "Hufflepuff"];
+
+function spin() {
+    const wheel = document.getElementById("wheel");
+    const result = document.getElementById("result");
+
+    result.textContent = "";
+
+    const random = 720 + Math.floor(Math.random() * 360);
+    wheel.style.transform = `rotate(${random}deg)`;
+
+    setTimeout(() => {
+        const finalDeg = random % 360;
+        let chosen;
+
+        if (finalDeg < 90) chosen = houses[0];
+        else if (finalDeg < 180) chosen = houses[1];
+        else if (finalDeg < 270) chosen = houses[2];
+        else chosen = houses[3];
+
+        result.textContent = "🏆 ¡Te tocó: " + chosen + "!";
+    }, 4600);
+}
+</script>
+
+</body>
+</html>
